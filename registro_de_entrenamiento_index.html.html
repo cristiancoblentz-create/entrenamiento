@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Entrenamiento" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309090B'/%3E%3Cpath d='M25 50h50M33 34v32M67 34v32M21 40v20M79 40v20' stroke='%2322C55E' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2309090B'/%3E%3Cpath d='M25 50h50M33 34v32M67 34v32M21 40v20M79 40v20' stroke='%2322C55E' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Registro%20de%20Entrenamiento%22%2C%22short_name%22%3A%22Entrenamiento%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309090B%22%2C%22theme_color%22%3A%22%2309090B%22%2C%22orientation%22%3A%22portrait%22%7D" />
+  <title>Registro de Entrenamiento</title>
+
+  <!-- Tipografía técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js para evolución semanal -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* ================= TOKENS DE DISEÑO (DARK / LIGHT) ================= */
+    :root {
+      --bg-outer: #050507;
+      --bg-app: #09090B;
+      --bg-card: #121215;
+      --bg-elevated: #1A1A20;
+      --bg-input: #0D0D10;
+      --ink: #FAFAFA;
+      --ink-sec: #A1A1AA;
+      --ink-muted: #71717A;
+      --border: #27272A;
+      --border-strong: #3F3F46;
+      --accent: #FAFAFA;
+      --accent-ink: #09090B;
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --green-border: rgba(34, 197, 94, 0.45);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.45);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --blue: #38BDF8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --glass: rgba(9, 9, 11, 0.86);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="light"] {
+      --bg-outer: #E4E4E7;
+      --bg-app: #F4F4F5;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F4F4F5;
+      --bg-input: #FAFAFA;
+      --ink: #09090B;
+      --ink-sec: #3F3F46;
+      --ink-muted: #71717A;
+      --border: #E4E4E7;
+      --border-strong: #D4D4D8;
+      --accent: #09090B;
+      --accent-ink: #FAFAFA;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --green-border: #86EFAC;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --red-border: #FCA5A5;
+      --blue: #0284C7;
+      --blue-soft: #E0F2FE;
+      --glass: rgba(244, 244, 245, 0.88);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.4;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { touch-action: manipulation; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 500px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width: 520px) {
+      .app-shell {
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    /* ================= CABECERA COMPACTA ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 10px 16px;
+      gap: 8px;
+    }
+
+    .brand-group { display: flex; flex-direction: column; gap: 3px; }
+    .brand {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .week-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      width: fit-content;
+    }
+    .week-btn {
+      width: 24px;
+      height: 22px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .week-btn:active { background: var(--border); }
+    .week-lbl {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 6px;
+      color: var(--ink-sec);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .timer-pill.running {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052E16;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+    }
+    .timer-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .timer-pill.running .timer-pulse { animation: blink 1s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+    .icon-sq {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-sq:active { transform: scale(0.95); }
+
+    /* Ribbon de 7 días */
+    .day-ribbon {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      padding: 0 14px 12px 14px;
+    }
+    .day-btn {
+      position: relative;
+      padding: 8px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .day-btn.rest { background: transparent; border-style: dashed; color: var(--ink-muted); }
+    .day-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+    .day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+    }
+    .day-btn.done .day-dot { background: var(--green); }
+    .day-btn.active.done .day-dot { background: var(--green); }
+
+    /* ================= MAIN CONTENT ================= */
+    .main {
+      flex: 1;
+      padding: 14px 14px calc(90px + var(--safe-bottom)) 14px;
+    }
+    .view.hidden { display: none; }
+
+    /* Encabezado del día */
+    .day-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .day-hero-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .day-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .edit-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .day-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* ================= PANEL DIARIO (CALORÍAS, AGUA, SUEÑO) ================= */
+    .cockpit {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cockpit-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mini-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .kcal-btn {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .kcal-btn.cumplido { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .kcal-btn.excedido { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+
+    .sleep-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .sleep-pill {
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sleep-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .water-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .water-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .water-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .water-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      border-radius: 99px;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .water-fill.full { background: var(--green); }
+    .water-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .w-btn {
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .w-btn:active { background: var(--accent); color: var(--accent-ink); }
+
+    /* Banners especiales (Cardio / Sentadilla en pared) */
+    .note-strip {
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .activation-card {
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .act-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+    .act-title { font-size: 14px; font-weight: 800; }
+    .act-sub { font-size: 11px; color: var(--ink-sec); margin-top: 2px; }
+    .act-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .act-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-btn.running { background: var(--amber); border-color: var(--amber); color: #09090B; }
+    .act-sets { display: flex; gap: 6px; }
+    .act-s {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .act-s.done { background: var(--green); border-color: var(--green); color: #052E16; }
+
+    /* ================= TARJETAS DE EJERCICIO ================= */
+    .ex-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .ex-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+    .ex-card.logged { border-color: var(--border-strong); }
+    .ex-card.goal-hit { border-color: var(--green-border); }
+
+    .ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .ex-name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+    .ex-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .ex-act-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-sec);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink-sec);
+    }
+    .tag-rir { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .tag-wu-req { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .tag-wu-no { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .tag-up { background: var(--green); color: #052E16; border-color: var(--green); font-weight: 800; }
+
+    /* Referencias rápidas */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ref-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .ref-lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); }
+    .ref-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; margin-top: 2px; }
+
+    /* Acordeón anti-lesión */
+    .guide-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .guide-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: -6px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .guide-box.hidden { display: none; }
+    .guide-meta {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--amber);
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .guide-rir {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--blue);
+      margin-bottom: 10px;
+      line-height: 1.45;
+      color: var(--ink-sec);
+    }
+    .guide-rir strong { color: var(--ink); }
+    .guide-cues { padding-left: 16px; color: var(--ink-sec); margin-bottom: 10px; }
+    .guide-cues li { margin-bottom: 4px; }
+    .google-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Progreso de series + Veredicto de subida de peso */
+    .sets-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      margin-bottom: 6px;
+    }
+    .sets-header strong { color: var(--ink); font-family: var(--font-mono); }
+    .prog-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-input);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .prog-fill.full { background: var(--green); }
+
+    .verdict {
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+    }
+    .verdict.up { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .verdict.warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+
+    /* Filas dinámicas por cantidad de series (Calentamiento y Efectivas) */
+    .logger-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slot-group { display: flex; flex-direction: column; gap: 6px; }
+    .slot-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .slot-hd-add {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .slot-hd-add:active { background: var(--accent); color: var(--accent-ink); }
+    .slot-hd-btns { display: flex; align-items: center; gap: 5px; }
+    .slot-hd-rem {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .slot-hd-rem:active { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+    .slot-hd-rem:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .slot-cols {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr 38px;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 2px;
+      text-align: center;
+    }
+    .slot-cols.eff { grid-template-columns: 34px 1fr 1fr 78px 38px; }
+    .slot-cols.cardio { grid-template-columns: 34px 1fr 38px; }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr 38px;
+      gap: 6px;
+      align-items: center;
+      padding: 5px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .slot-row.eff { grid-template-columns: 34px 1fr 1fr 78px 38px; }
+    .slot-row.cardio { grid-template-columns: 34px 1fr 38px; }
+    .slot-row.saved {
+      border-color: var(--green-border);
+      background: var(--green-soft);
+    }
+    .slot-row.saved.wu {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+    }
+
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 6px 0;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      color: var(--ink-sec);
+      border: 1px solid var(--border);
+    }
+    .slot-badge.wu { color: var(--amber); border-color: var(--amber-border); }
+    .slot-badge.eff { color: var(--ink); }
+
+    .slot-inp {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      min-width: 0;
+    }
+    .slot-inp:focus { border-color: var(--accent); }
+
+    .slot-sel {
+      width: 100%;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 0 4px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .slot-ok {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-sec);
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slot-ok.saved {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052E16;
+    }
+    .slot-ok.saved.wu {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #09090B;
+    }
+    .slot-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding: 0 4px;
+      margin-top: -2px;
+    }
+    .slot-clear {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .slot-clear:hover { color: var(--red); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .fld-lbl {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .num-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+    .num-input:focus, .txt-input:focus, .sel-input:focus { border-color: var(--accent); }
+
+    .rir-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .rir-chip {
+      padding: 7px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-sec);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .rir-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    .txt-input, .sel-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary.wu-mode { background: var(--amber); color: #09090B; }
+
+    .btn-ghost {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--border-strong);
+      background: transparent;
+      color: var(--ink-sec);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+
+    .btn-sec {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--red-border);
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Días de descanso */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .panel-hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink-sec);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* ================= VISTA RESUMEN (SCORE RING + PILARES) ================= */
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .score-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--green) 0deg, var(--border) 0deg);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .score-inner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num { font-family: var(--font-mono); font-size: 22px; font-weight: 900; line-height: 1; }
+    .score-max { font-size: 9px; font-weight: 700; color: var(--ink-muted); }
+
+    .score-info { flex: 1; }
+    .verdict-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .v-elite { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .v-good { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .v-mid { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .v-bad { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+    .score-desc { font-size: 12px; color: var(--ink-sec); line-height: 1.4; }
+
+    .pillars { display: flex; flex-direction: column; gap: 10px; }
+    .pillar-row { display: flex; flex-direction: column; gap: 4px; }
+    .pillar-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
+    .pillar-top span:last-child { font-family: var(--font-mono); color: var(--ink-sec); }
+    .pillar-bar { width: 100%; height: 6px; border-radius: 99px; background: var(--bg-input); overflow: hidden; }
+    .pillar-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.3s; }
+
+    .chart-wrap { position: relative; height: 210px; width: 100%; }
+    .chart-empty {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; font-size: 12px; color: var(--ink-muted);
+      background: var(--bg-input); border: 1px dashed var(--border); border-radius: 12px; padding: 16px;
+    }
+    .chart-empty.hidden { display: none; }
+
+    .pr-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .pr-table th {
+      text-align: left; font-size: 10px; font-weight: 800; text-transform: uppercase;
+      color: var(--ink-muted); padding: 8px 4px; border-bottom: 1px solid var(--border-strong);
+    }
+    .pr-table th.r, .pr-table td.r { text-align: right; font-family: var(--font-mono); font-weight: 700; }
+    .pr-table td { padding: 10px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .pr-table tr:last-child td { border-bottom: none; }
+
+    /* Ajustes */
+    .day-edit-item { display: grid; grid-template-columns: 48px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .day-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 800; text-align: center;
+      padding: 8px 0; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; font-size: 13px; font-weight: 700;
+    }
+    .toggle-row input { width: 20px; height: 20px; accent-color: var(--green); }
+
+    /* ================= BOTTOM NAV ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      z-index: 40;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding-bottom: var(--safe-bottom);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
+      height: 60px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--ink); font-weight: 900; }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
+
+    /* Toast & Modales */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(8px);
+      width: calc(100% - 32px);
+      max-width: 460px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.hidden { display: none; }
+    .modal-card {
+      width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .modal-title { font-size: 15px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA FIJA -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand-group">
+          <div class="brand"><span class="brand-dot"></span>Registro de Entrenamiento</div>
+          <div class="week-nav">
+            <button id="wk-prev" class="week-btn" type="button" aria-label="Semana anterior">‹</button>
+            <span id="wk-lbl" class="week-lbl">SEMANA 1</span>
+            <button id="wk-next" class="week-btn" type="button" aria-label="Semana siguiente">›</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="timer-btn" class="timer-pill" type="button" title="Iniciar/Pausar descanso">
+            <span class="timer-pulse"></span>
+            <span id="timer-txt">03:00</span>
+          </button>
+          <button id="timer-rst" class="icon-sq" type="button" title="Reiniciar 3:00">↺</button>
+          <button id="theme-btn" class="icon-sq" type="button" title="Cambiar tema">◐</button>
+        </div>
+      </div>
+
+      <div id="day-ribbon" class="day-ribbon"></div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+      <!-- 1. ENTRENAR -->
+      <section id="view-entrenar" class="view">
+        <div class="day-hero">
+          <div class="day-hero-left">
+            <h1 id="day-title" class="day-title">Lunes — Tren Inferior</h1>
+            <button id="edit-day-btn" class="edit-pill" type="button" title="Renombrar día">✎</button>
+          </div>
+          <span id="day-counter" class="day-counter">0/7 · 0 s.</span>
+        </div>
+
+        <!-- Panel Diario: Calorías, Agua, Sueño -->
+        <div class="cockpit">
+          <div class="cockpit-top">
+            <div class="mini-card">
+              <div class="mini-lbl"><span>Calorías máx</span><span id="day-type-tag">GYM</span></div>
+              <div id="kcal-val" class="mini-val">2,600 kcal</div>
+              <button id="kcal-btn" class="kcal-btn" type="button">Pendiente</button>
+            </div>
+            <div class="mini-card">
+              <div class="mini-lbl"><span>Sueño</span><span>HOY</span></div>
+              <div id="sleep-val" class="mini-val" style="font-size:14px;color:var(--ink-sec);">Sin registrar</div>
+              <div class="sleep-pills">
+                <button class="sleep-pill" type="button" data-sleep="<5h">&lt;5h</button>
+                <button class="sleep-pill" type="button" data-sleep="5-6h">5-6h</button>
+                <button class="sleep-pill" type="button" data-sleep=">6h">&gt;6h</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="water-row">
+            <div class="water-head">
+              <span class="mini-lbl">Hidratación diaria</span>
+              <span id="water-txt" class="mini-val" style="font-size:13px;">0.0 / 3.0 L</span>
+            </div>
+            <div class="water-bar"><div id="water-fill" class="water-fill"></div></div>
+            <div class="water-btns">
+              <button class="w-btn" type="button" data-water="-250">-250 ml</button>
+              <button class="w-btn" type="button" data-water="250">+250 ml</button>
+              <button class="w-btn" type="button" data-water="500">+500 ml</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nota de cardio (Mar / Vie) -->
+        <div id="cardio-strip" class="note-strip" style="display:none;"></div>
+
+        <!-- Activación fija Sentadilla en pared (Lun / Jue) -->
+        <div id="wall-sit-card" class="activation-card" style="display:none;">
+          <div class="act-top">
+            <div>
+              <div class="act-title">Activación: Sentadilla estática en pared</div>
+              <div class="act-sub">Protección tendón rotuliano · 2 series × 35 seg</div>
+            </div>
+            <span id="ws-badge" class="tag">0/2</span>
+          </div>
+          <div class="act-bar">
+            <button id="ws-timer" class="act-btn" type="button">00:35</button>
+            <div class="act-sets">
+              <button id="ws-rst" class="act-s" type="button">↺</button>
+              <button id="ws-s1" class="act-s" type="button">S1</button>
+              <button id="ws-s2" class="act-s" type="button">S2</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenido dinámico (descanso + ejercicios) -->
+        <div id="day-body"></div>
+      </section>
+
+      <!-- 2. RESUMEN SEMANAL -->
+      <section id="view-resumen" class="view hidden">
+        <div class="panel">
+          <div class="panel-hd">
+            <span id="eval-hd">Evaluación Semana 1</span>
+            <span id="eval-sets-tag" class="tag">0 series efec.</span>
+          </div>
+
+          <div class="score-hero">
+            <div id="score-ring" class="score-ring">
+              <div class="score-inner">
+                <span id="score-num" class="score-num">0</span>
+                <span class="score-max">/ 100</span>
+              </div>
+            </div>
+            <div class="score-info">
+              <span id="verdict-pill" class="verdict-pill v-mid">En curso</span>
+              <p id="score-desc" class="score-desc">Registra tus días de entrenamiento, calorías, agua y sueño para evaluar la semana.</p>
+            </div>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar-row">
+              <div class="pillar-top"><span>Entrenamiento y Progresión</span><span id="p-train-txt">0/4 días</span></div>
+              <div class="pillar-bar"><div id="p-train-bar" class="pillar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-top"><span>Calorías (meta diaria)</span><span id="p-kcal-txt">0/7 días</span></div>
+              <div class="pillar-bar"><div id="p-kcal-bar" class="pillar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-top"><span>Hidratación</span><span id="p-water-txt">0.0 L/día</span></div>
+              <div class="pillar-bar"><div id="p-water-bar" class="pillar-fill" style="width:0%"></div></div>
+            </div>
+            <div class="pillar-row">
+              <div class="pillar-top"><span>Sueño y Recuperación</span><span id="p-sleep-txt">—</span></div>
+              <div class="pillar-bar"><div id="p-sleep-bar" class="pillar-fill" style="width:0%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <span>Progresión por Ejercicio</span>
+            <span class="tag">Peso / 1RM</span>
+          </div>
+          <select id="chart-sel" class="sel-input"></select>
+          <div class="chart-wrap">
+            <canvas id="prog-chart"></canvas>
+            <div id="chart-empty" class="chart-empty hidden">Aún no hay registros suficientes para graficar este ejercicio.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd">
+            <span>Récords Personales (PR)</span>
+            <span class="tag">Epley 1RM</span>
+          </div>
+          <table class="pr-table">
+            <thead>
+              <tr><th>Ejercicio</th><th class="r">Mejor marca</th><th class="r">1RM Est.</th></tr>
+            </thead>
+            <tbody id="pr-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. AJUSTES -->
+      <section id="view-ajustes" class="view hidden">
+        <div class="panel">
+          <div class="panel-hd"><span>Metas Diarias</span></div>
+          <div class="grid-2">
+            <div>
+              <label class="fld-lbl" for="cfg-kg">Kcal día Gym</label>
+              <input id="cfg-kg" class="num-input" type="number" inputmode="numeric" />
+            </div>
+            <div>
+              <label class="fld-lbl" for="cfg-kr">Kcal descanso</label>
+              <input id="cfg-kr" class="num-input" type="number" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="fld-lbl" for="cfg-wg">Agua Gym (L)</label>
+              <input id="cfg-wg" class="num-input" type="number" inputmode="decimal" step="0.1" />
+            </div>
+            <div>
+              <label class="fld-lbl" for="cfg-wr">Agua Desc. (L)</label>
+              <input id="cfg-wr" class="num-input" type="number" inputmode="decimal" step="0.1" />
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span>Auto-iniciar 3:00 al guardar efectiva</span>
+            <input id="cfg-auto" type="checkbox" />
+          </div>
+          <button id="save-cfg-btn" class="btn-primary" type="button">Guardar Metas</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd"><span>Nombres de los Días</span></div>
+          <div id="cfg-days"></div>
+          <button id="save-days-btn" class="btn-primary" type="button" style="margin-top:6px;">Guardar Nombres</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-hd"><span>Datos Locales</span></div>
+          <p style="font-size:12px;color:var(--ink-sec);margin-bottom:12px;">Tus semanas se guardan automáticamente en este navegador para que no se borren.</p>
+          <button id="reset-btn" class="btn-danger" type="button">Reiniciar todos los registros</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" type="button" data-tab="entrenar">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M8 8v8M16 8v8M8 12h8"/></svg>
+        <span>Entrenar</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="resumen">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>
+        <span>Resumen</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="ajustes">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Guardado</div>
+
+  <!-- Modal Confirmación -->
+  <div id="modal-confirm" class="modal-bg hidden">
+    <div class="modal-card">
+      <div id="mc-title" class="modal-title">Confirmar</div>
+      <p id="mc-msg" style="font-size:13px;color:var(--ink-sec);margin-bottom:16px;"></p>
+      <div class="grid-2" style="margin-bottom:0;">
+        <button id="mc-cancel" class="btn-sec" type="button">Cancelar</button>
+        <button id="mc-ok" class="btn-primary" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Renombrar Día -->
+  <div id="modal-day" class="modal-bg hidden">
+    <div class="modal-card">
+      <div class="modal-title">Renombrar Día</div>
+      <label class="fld-lbl" for="md-inp">Título del día</label>
+      <input id="md-inp" class="txt-input" type="text" placeholder="Ej: Lunes — Pierna Pesada" />
+      <div class="grid-2" style="margin-bottom:0;">
+        <button id="md-cancel" class="btn-sec" type="button">Cancelar</button>
+        <button id="md-save" class="btn-primary" type="button">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Añadir / Editar Ejercicio -->
+  <div id="modal-ex" class="modal-bg hidden">
+    <div class="modal-card">
+      <div id="me-title" class="modal-title">Ejercicio</div>
+      <label class="fld-lbl" for="me-name">Nombre</label>
+      <input id="me-name" class="txt-input" type="text" placeholder="Ej: Press inclinado" />
+
+      <div class="grid-2">
+        <div>
+          <label class="fld-lbl" for="me-range">Rango objetivo</label>
+          <input id="me-range" class="txt-input" style="margin-bottom:0;" type="text" placeholder="6–10 rep" />
+        </div>
+        <div>
+          <label class="fld-lbl" for="me-max">Tope reps (subir)</label>
+          <input id="me-max" class="num-input" style="height:40px;" type="number" inputmode="numeric" placeholder="10" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label class="fld-lbl" for="me-type">Tipo</label>
+          <select id="me-type" class="sel-input" style="margin-bottom:0;">
+            <option value="strength">Fuerza</option>
+            <option value="cardio">Cardio</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl" for="me-sets">Meta series efec.</label>
+          <input id="me-sets" class="num-input" style="height:40px;" type="number" inputmode="numeric" min="1" max="10" placeholder="1" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px;">
+        <div>
+          <label class="fld-lbl" for="me-wuneed">¿Calentamiento?</label>
+          <select id="me-wuneed" class="sel-input" style="margin-bottom:0;">
+            <option value="Necesario">Necesario</option>
+            <option value="Opcional">Opcional</option>
+            <option value="No necesario">No necesario</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld-lbl" for="me-wusets">Series calent.</label>
+          <input id="me-wusets" class="txt-input" style="margin-bottom:0;" type="text" placeholder="2 series" />
+        </div>
+      </div>
+
+      <label class="fld-lbl" style="margin-top:8px;" for="me-wuproto">Protocolo de calentamiento</label>
+      <input id="me-wuproto" class="txt-input" type="text" placeholder="Ej: 1x12 al 40%, 1x6 al 70%" />
+
+      <label class="fld-lbl" for="me-rir">RIR recomendado</label>
+      <input id="me-rir" class="txt-input" type="text" placeholder="Ej: RIR 0 (Fallo) o RIR 1" />
+
+      <label class="fld-lbl" for="me-cues">Indicaciones anti-lesión (1 por línea)</label>
+      <textarea id="me-cues" class="txt-input" style="height:76px;padding:10px;" placeholder="Espalda neutra&#10;Bajada controlada en 3 segundos"></textarea>
+
+      <div class="grid-2" style="margin-bottom:0;">
+        <button id="me-cancel" class="btn-sec" type="button">Cancelar</button>
+        <button id="me-save" class="btn-primary" type="button">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN BASE Y RUTINA HEAVY DUTY
+    // =========================================================================
+    const STORE_KEY = 'heavy_duty_pro_v4';
+
+    const DAYS = [
+      { id: 'LUN', short: 'LUN', title: 'Lunes — Tren Inferior', gym: true },
+      { id: 'MAR', short: 'MAR', title: 'Martes — Tren Superior', gym: true, note: 'Cardio post-pesas: 20–25 min bicicleta estática suave (Zona 2).' },
+      { id: 'MIE', short: 'MIÉ', title: 'Miércoles — Descanso', gym: false },
+      { id: 'JUE', short: 'JUE', title: 'Jueves — Tren Inferior', gym: true },
+      { id: 'VIE', short: 'VIE', title: 'Viernes — Tren Superior', gym: true, note: 'Cardio post-pesas: 6–8 intervalos en bicicleta estática (20s fuerte / 40s suave).' },
+      { id: 'SAB', short: 'SÁB', title: 'Sábado — Descanso', gym: false },
+      { id: 'DOM', short: 'DOM', title: 'Domingo — Descanso', gym: false }
+    ];
+
+    const REST_OPTIONS = [
+      'Descanso total', 'Cardio ligero', 'Cardio moderado',
+      'Caminata', 'Movilidad / Estiramientos', 'Deporte recreativo', 'Otro'
+    ];
+
+    function defaultDayNames() {
+      const o = {};
+      DAYS.forEach(d => { o[d.id] = d.title; });
+      return o;
+    }
+
+    function defaultRoutine() {
+      const legs = [
+        { id: 'prensa', name: 'Prensa de piernas', range: '6–10 rep', maxReps: 10, targetSets: 2, rirRec: 'RIR 0–1', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '1×12 al 40% y 1×6 al 70% del peso efectivo', cues: ['Coloca los pies altos en la plataforma para quitar presión a la rodilla.', 'Baja controlado en 3 segundos sin despegar la zona lumbar del respaldo.', 'Nunca bloquees las rodillas al extender arriba.'] },
+        { id: 'pmr', name: 'Peso muerto rumano', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 1 (técnica limpia)', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '1×10 ligero y 1×5 moderado', cues: ['Mantén la espalda totalmente neutra y la barra pegada a los muslos.', 'Empuja la cadera hacia atrás con rodillas semiflexionadas.', 'Detente 1 repetición antes de perder la postura lumbar.'] },
+        { id: 'ext_cuad', name: 'Extensiones de cuádriceps', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×12 al 40% para lubricar la articulación', cues: ['Ajusta el respaldo para que la rodilla coincida con el eje de la máquina.', 'Pausa 1 segundo arriba apretando el cuádriceps.', 'Evita patear de golpe al iniciar la repetición.'] },
+        { id: 'curl_fem', name: 'Curl femoral', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 al 40%', cues: ['Mantén la cadera pegada al banco/asiento durante toda la serie.', 'Controla la fase de retorno en 3 segundos sin tirones.'] },
+        { id: 'hip_thrust', name: 'Empuje de cadera / Hip Thrust', range: '8–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0–1', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 ligero activando glúteos', cues: ['Mirada al frente y costillas cerradas para no hiperextender la espalda baja.', 'Aprieta los glúteos 1 segundo arriba en cada repetición.'] },
+        { id: 'aductores', name: 'Aductores en máquina', range: '10–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'No necesario', wuSets: '0 series', wuProto: 'Opcional 1×12 muy suave si notas rigidez en la ingle', cues: ['Cierra con control y aguanta 1 segundo al centro.', 'Abre despacio en 3 segundos sin rebotar al final.'] },
+        { id: 'talones', name: 'Elevaciones de talones', range: '10–15 rep', maxReps: 15, targetSets: 2, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×12 con peso corporal', cues: ['Haz pausa de 1 segundo abajo para eliminar el rebote del tendón de Aquiles.', 'Sube hasta máxima extensión sin doblar las rodillas.'] }
+      ];
+      return {
+        LUN: JSON.parse(JSON.stringify(legs)),
+        JUE: JSON.parse(JSON.stringify(legs)),
+        MAR: [
+          { id: 'ss_pecho', name: 'Superserie: Aperturas + Press inclinado', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '2×10 progresivas para calentar manguito rotador', cues: ['Escápulas retraídas y hombros abajo para proteger el hombro anterior.', 'Codos a ~45° del torso, nunca totalmente abiertos a 90°.', 'Pasa directo de aperturas al press sin descanso.'] },
+          { id: 'jalon_pecho', name: 'Jalón al pecho', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '1×12 al 45% y 1×6 al 70%', cues: ['Deprime los hombros antes de doblar los codos.', 'Tira hacia la parte alta del pecho sin balancearte atrás.'] },
+          { id: 'remo_t', name: 'Jalón / Remo en T', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0–1', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 al 50%', cues: ['Mantén el pecho firme contra el apoyo o columna neutra.', 'Junta escápulas 1 segundo arriba y controla el estiramiento.'] },
+          { id: 'lat_polea', name: 'Laterales unilaterales en polea', range: '8–10 rep', maxReps: 10, targetSets: 2, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 ligero por brazo', cues: ['Eleva ligeramente por delante del cuerpo (plano escapular) para evitar pinzamiento.', 'No subas por encima de la línea del hombro.'] },
+          { id: 'tri_polea', name: 'Extensión de tríceps en polea', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'No necesario', wuSets: '0 series', wuProto: 'Ya pre-fatigado tras pecho; haz 1×10 ligero solo si el codo se siente frío', cues: ['Codos fijos junto a las costillas sin adelantarse.', 'Extiende por completo y controla la subida.'] },
+          { id: 'curl_v', name: 'Curl de bíceps agarre V', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'No necesario', wuSets: '0 series', wuProto: 'Ya pre-fatigado tras espalda', cues: ['Muñecas neutras y codos estables a los lados.', 'Evita balancear la espalda baja para levantar el peso.'] },
+          { id: 'bici_z2', name: 'Bicicleta estática suave', range: '20–25 min', maxReps: null, targetSets: 1, rirRec: 'Zona 2', type: 'cardio', wuNeed: 'Opcional', wuSets: '3 min', wuProto: '3 min suaves progresivos', cues: ['Ritmo aeróbico continuo que te permita mantener una conversación corta.'] }
+        ],
+        VIE: [
+          { id: 'press_inc', name: 'Press inclinado', range: '6–10 rep', maxReps: 10, targetSets: 2, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '1×12 al 40% y 1×6 al 70%', cues: ['Banco a 30°, escápulas firmes y pies apoyados en el suelo.', 'Baja en 3 segundos hasta rozar el pecho superior sin rebotar.'] },
+          { id: 'jalon_pecho_v', name: 'Jalón al pecho', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Necesario', wuSets: '2 series', wuProto: '1×12 al 45% y 1×6 al 70%', cues: ['Inicia bajando hombros y tira llevando codos hacia las costillas.'] },
+          { id: 'remo_t_v', name: 'Jalón / Remo en T', range: '6–10 rep', maxReps: 10, targetSets: 1, rirRec: 'RIR 0–1', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 al 50%', cues: ['Controla la fase negativa y evita redondear la espalda baja.'] },
+          { id: 'hombro_post', name: 'Hombro posterior en polea', range: '8–10 rep', maxReps: 10, targetSets: 2, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×10 ligero por brazo', cues: ['Abre hacia atrás y abajo sin encoger el trapecio superior.'] },
+          { id: 'tri_cab', name: 'Extensión de tríceps sobre cabeza', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'No necesario', wuSets: '0 series', wuProto: 'Solo 1×10 muy suave si sientes molestia en el codo', cues: ['Codos apuntando arriba; estira sin arquear la espalda baja.'] },
+          { id: 'curl_v_v', name: 'Curl de bíceps agarre V', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'No necesario', wuSets: '0 series', wuProto: 'Ya pre-fatigado tras espalda', cues: ['Bajada controlada en 3 segundos sin impulso lumbar.'] },
+          { id: 'bici_hiit', name: 'Intervalos en bicicleta', range: '6–8 rondas', maxReps: null, targetSets: 1, rirRec: 'Alta intensidad', type: 'cardio', wuNeed: 'Necesario', wuSets: '3 min', wuProto: '3 min suaves progresivos antes del primer sprint', cues: ['20 seg al máximo / 40 seg recuperación suave.'] }
+        ],
+        MIE: [], SAB: [], DOM: []
+      };
+    }
+
+    let state = {
+      theme: 'dark',
+      week: 1,
+      day: 'LUN',
+      dayNames: defaultDayNames(),
+      settings: { kcalGym: 2600, kcalRest: 2300, waterGym: 3.0, waterRest: 2.5, autoTimer: true },
+      routine: defaultRoutine(),
+      daily: {},
+      logs: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state = {
+            ...state,
+            ...p,
+            dayNames: { ...defaultDayNames(), ...(p.dayNames || {}) },
+            settings: { ...state.settings, ...(p.settings || {}) },
+            routine: { ...defaultRoutine(), ...(p.routine || {}) },
+            daily: p.daily || {},
+            logs: p.logs || {}
+          };
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const dayMeta = (d = state.day) => DAYS.find(x => x.id === d) || DAYS[0];
+    const isGym = (d = state.day) => dayMeta(d).gym;
+    const dayTitle = (d = state.day) => state.dayNames[d] || dayMeta(d).title;
+    const dKey = (w = state.week, d = state.day) => `W${w}-${d}`;
+    const lKey = (w, d, id) => `W${w}-${d}-${id}`;
+
+    function getDaily(w = state.week, d = state.day) {
+      const k = dKey(w, d);
+      if (!state.daily[k]) {
+        state.daily[k] = { kcal: 'Pendiente', waterMl: 0, sleep: '', wallSit: [false, false], restAct: '', restMin: '', restNote: '' };
+      }
+      return state.daily[k];
+    }
+
+    function getLog(w, d, exId) {
+      const k = lKey(w, d, exId);
+      if (!state.logs[k]) state.logs[k] = { warmups: [], sets: [], note: '' };
+      if (!Array.isArray(state.logs[k].warmups)) state.logs[k].warmups = [];
+      if (!Array.isArray(state.logs[k].sets)) state.logs[k].sets = [];
+      return state.logs[k];
+    }
+
+    function validEntries(arr, isCardio = false) {
+      return (arr || []).filter(s => s && s.r > 0 && (isCardio || s.w > 0));
+    }
+
+    function parseWuCount(ex) {
+      if (ex.type === 'cardio') return 0;
+      const m = String(ex.wuSets || '').match(/\d+/);
+      const n = m ? parseInt(m[0], 10) : 0;
+      if (ex.wuNeed === 'No necesario' && n === 0) return 0;
+      return Math.max(0, Math.min(6, n));
+    }
+
+    function explainRir(rirRec, type) {
+      const r = String(rirRec || 'RIR 0 (Fallo)');
+      if (type === 'cardio') {
+        return `<strong>Esfuerzo objetivo (${r}):</strong> Regula la resistencia y cadencia para mantener el estímulo indicado sin perder la técnica ni sobrecargar las articulaciones.`;
+      }
+      const low = r.toLowerCase();
+      let detail = 'Empuja con buena técnica hasta alcanzar el grado de esfuerzo indicado.';
+      if (low.includes('0–1') || low.includes('0-1')) {
+        detail = 'En este ejercicio buscas <strong>RIR 0–1</strong>: termina la serie cuando sientas que no podrías hacer ninguna repetición más o, como máximo, solo 1 repetición limpia en reserva.';
+      } else if (low.includes('rir 0') || low.includes('fallo')) {
+        detail = 'En este ejercicio buscas <strong>Fallo muscular (RIR 0)</strong>: continúa hasta que sea imposible completar otra repetición con técnica estricta y bajada controlada.';
+      } else if (low.includes('rir 1')) {
+        detail = 'En este ejercicio buscas <strong>RIR 1</strong>: detente exactamente 1 repetición antes de llegar al fallo, manteniendo la postura neutra para evitar lesiones.';
+      } else if (low.includes('rir 2')) {
+        detail = 'En este ejercicio buscas <strong>RIR 2</strong>: termina la serie sintiendo que aún podrías hacer 2 repeticiones limpias adicionales.';
+      }
+      return `<strong>¿Qué es el RIR?</strong> Son las <em>Repeticiones en Reserva</em> que te quedan antes del fallo muscular.<br />${detail}`;
+    }
+
+    function calc1RM(w, r) {
+      w = parseFloat(w); r = parseInt(r, 10);
+      if (!w || !r) return 0;
+      return r === 1 ? Math.round(w * 10) / 10 : Math.round(w * (1 + r / 30) * 10) / 10;
+    }
+
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(880, ctx.currentTime);
+        g.gain.setValueAtTime(0.14, ctx.currentTime);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function askConfirm(title, msg, onOk) {
+      const m = document.getElementById('modal-confirm');
+      document.getElementById('mc-title').textContent = title;
+      document.getElementById('mc-msg').textContent = msg;
+      m.classList.remove('hidden');
+      document.getElementById('mc-cancel').onclick = () => m.classList.add('hidden');
+      document.getElementById('mc-ok').onclick = () => { m.classList.add('hidden'); onOk(); };
+    }
+
+    // =========================================================================
+    // 2. CRONÓMETROS (3:00 DESCANSO + 35s SENTADILLA EN PARED)
+    // =========================================================================
+    let rSec = 180, rRun = false, rInt = null;
+    function drawRestTimer() {
+      const m = String(Math.floor(rSec / 60)).padStart(2, '0');
+      const s = String(rSec % 60).padStart(2, '0');
+      document.getElementById('timer-txt').textContent = `${m}:${s}`;
+      document.getElementById('timer-btn').classList.toggle('running', rRun);
+    }
+    function toggleRest(forceRestart = false) {
+      if (forceRestart) { clearInterval(rInt); rSec = 180; rRun = false; }
+      if (rRun) { clearInterval(rInt); rRun = false; drawRestTimer(); return; }
+      rRun = true; drawRestTimer();
+      rInt = setInterval(() => {
+        rSec--; drawRestTimer();
+        if (rSec <= 0) {
+          clearInterval(rInt); rRun = false; rSec = 180; drawRestTimer();
+          if (navigator.vibrate) navigator.vibrate([250, 100, 250]);
+          beep(); toast('¡Descanso terminado! A la siguiente serie');
+        }
+      }, 1000);
+    }
+    function resetRest() { clearInterval(rInt); rRun = false; rSec = 180; drawRestTimer(); }
+
+    let wSec = 35, wRun = false, wInt = null;
+    function drawWsTimer() {
+      document.getElementById('ws-timer').textContent = `00:${String(wSec).padStart(2, '0')}`;
+      document.getElementById('ws-timer').classList.toggle('running', wRun);
+    }
+    function toggleWs() {
+      if (wRun) { clearInterval(wInt); wRun = false; drawWsTimer(); return; }
+      wRun = true; drawWsTimer();
+      wInt = setInterval(() => {
+        wSec--; drawWsTimer();
+        if (wSec <= 0) {
+          clearInterval(wInt); wRun = false; wSec = 35; drawWsTimer();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          beep(); toast('¡35 segundos completados!');
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 3. CONSULTAS DE HISTORIAL Y PROGRESIÓN
+    // =========================================================================
+    function dayDone(w, d) {
+      const list = state.routine[d] || [];
+      const anySet = list.some(ex => validEntries(getLog(w, d, ex.id).sets, ex.type === 'cardio').length > 0);
+      if (isGym(d)) return anySet;
+      return Boolean(getDaily(w, d).restAct) || anySet;
+    }
+
+    function bestPR(exName) {
+      let best = null;
+      Object.entries(state.routine).forEach(([d, list]) => {
+        (list || []).filter(e => e.name === exName && e.type === 'strength').forEach(ex => {
+          Object.keys(state.logs).forEach(k => {
+            if (k.endsWith(`-${ex.id}`)) {
+              validEntries(state.logs[k].sets, false).forEach(s => {
+                if (s.w > 0 && (!best || s.e1rm > best.e1rm)) best = { ...s };
+              });
+            }
+          });
+        });
+      });
+      return best;
+    }
+
+    function prevMark(exName, curW, curD) {
+      const found = [];
+      Object.entries(state.routine).forEach(([d, list]) => {
+        (list || []).filter(e => e.name === exName).forEach(ex => {
+          const isC = ex.type === 'cardio';
+          for (let w = 1; w <= curW; w++) {
+            if (w === curW && d === curD) continue;
+            const l = state.logs[lKey(w, d, ex.id)];
+            const vs = l ? validEntries(l.sets, isC) : [];
+            if (vs.length) {
+              const top = [...vs].sort((a, b) => (b.e1rm || b.r) - (a.e1rm || a.r))[0];
+              found.push({ week: w, day: d, ...top });
+            }
+          }
+        });
+      });
+      if (!found.length) return null;
+      found.sort((a, b) => b.week - a.week);
+      return found[0];
+    }
+
+    function loadVerdict(ex, rawSets) {
+      const sets = validEntries(rawSets, ex.type === 'cardio');
+      if (ex.type === 'cardio' || !sets.length) return null;
+      const targetSets = Math.max(1, parseInt(ex.targetSets, 10) || 1);
+      const maxReps = ex.maxReps || 10;
+      const top = [...sets].sort((a, b) => (b.e1rm || 0) - (a.e1rm || 0))[0];
+      const atTop = sets.filter(s => s.r >= maxReps).length;
+
+      if (atTop >= targetSets) {
+        return {
+          cls: 'up',
+          badge: true,
+          text: `↑ AUMENTAR PESO: cumpliste ${sets.length}/${targetSets} series y tocaste ${maxReps} rep con ${top.w} kg. Sube +2.5 kg en tu próxima sesión.`
+        };
+      }
+      if (atTop >= 1 && sets.length < targetSets) {
+        return {
+          cls: 'up',
+          badge: true,
+          text: `↑ CERCA DE SUBIR: ya llegaste a ${maxReps} rep con ${top.w} kg (${sets.length}/${targetSets} series). Completa las series restantes o sube +2.5 kg la próxima semana.`
+        };
+      }
+      if (sets.length < targetSets) {
+        return {
+          cls: 'warn',
+          badge: false,
+          text: `● SERIES EN CURSO (${sets.length}/${targetSets}): completa la meta de series efectivas antes de decidir aumento de peso.`
+        };
+      }
+      return {
+        cls: '',
+        badge: false,
+        text: `→ MANTENER ${top.w} kg: busca superar ${top.r} rep en la próxima sesión hasta alcanzar ${maxReps} rep con técnica limpia.`
+      };
+    }
+
+    // =========================================================================
+    // 4. RENDER CABECERA Y ENTRENAR
+    // =========================================================================
+    function renderTopbar() {
+      document.getElementById('wk-lbl').textContent = `SEMANA ${state.week}`;
+      const rib = document.getElementById('day-ribbon');
+      rib.innerHTML = '';
+      DAYS.forEach(d => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `day-btn ${!d.gym ? 'rest' : ''} ${state.day === d.id ? 'active' : ''} ${dayDone(state.week, d.id) ? 'done' : ''}`;
+        b.innerHTML = `<span>${d.short}</span><span class="day-dot"></span>`;
+        b.onclick = () => { state.day = d.id; saveState(); renderAll(); };
+        rib.appendChild(b);
+      });
+    }
+
+    function renderCockpit() {
+      const gym = isGym();
+      const dy = getDaily();
+      const kTarget = gym ? state.settings.kcalGym : state.settings.kcalRest;
+      const wTarget = gym ? state.settings.waterGym : state.settings.waterRest;
+
+      document.getElementById('day-type-tag').textContent = gym ? 'GYM' : 'DESC';
+      document.getElementById('kcal-val').textContent = `${Number(kTarget).toLocaleString()} kcal`;
+      const kb = document.getElementById('kcal-btn');
+      kb.textContent = dy.kcal || 'Pendiente';
+      kb.className = 'kcal-btn ' + (dy.kcal === 'Cumplido' ? 'cumplido' : dy.kcal === 'Excedido' ? 'excedido' : '');
+
+      const sVal = document.getElementById('sleep-val');
+      sVal.textContent = dy.sleep ? `Dormiste ${dy.sleep}` : 'Sin registrar';
+      sVal.style.color = dy.sleep === '<5h' ? 'var(--red)' : dy.sleep === '>6h' ? 'var(--green)' : 'var(--ink)';
+      document.querySelectorAll('.sleep-pill').forEach(p => p.classList.toggle('active', dy.sleep === p.dataset.sleep));
+
+      const lit = (dy.waterMl || 0) / 1000;
+      const pct = Math.min(100, Math.round((lit / wTarget) * 100));
+      document.getElementById('water-txt').textContent = `${lit.toFixed(1)} / ${wTarget.toFixed(1)} L`;
+      const wf = document.getElementById('water-fill');
+      wf.style.width = `${pct}%`;
+      wf.classList.toggle('full', lit >= wTarget);
+    }
+
+    function renderEntrenar() {
+      const meta = dayMeta();
+      const list = state.routine[state.day] || [];
+      const doneEx = list.filter(ex => validEntries(getLog(state.week, state.day, ex.id).sets, ex.type === 'cardio').length > 0).length;
+      const totEff = list.reduce((a, ex) => a + validEntries(getLog(state.week, state.day, ex.id).sets, ex.type === 'cardio').length, 0);
+
+      document.getElementById('day-title').textContent = dayTitle();
+      document.getElementById('day-counter').textContent = `${doneEx}/${list.length} · ${totEff} efec.`;
+
+      const cStrip = document.getElementById('cardio-strip');
+      if (meta.note) { cStrip.style.display = 'block'; cStrip.textContent = meta.note; }
+      else cStrip.style.display = 'none';
+
+      const wsCard = document.getElementById('wall-sit-card');
+      if (state.day === 'LUN' || state.day === 'JUE') {
+        wsCard.style.display = 'block';
+        const ws = getDaily().wallSit || [false, false];
+        document.getElementById('ws-s1').classList.toggle('done', !!ws[0]);
+        document.getElementById('ws-s2').classList.toggle('done', !!ws[1]);
+        document.getElementById('ws-badge').textContent = `${(ws[0] ? 1 : 0) + (ws[1] ? 1 : 0)}/2`;
+      } else {
+        wsCard.style.display = 'none';
+      }
+
+      const body = document.getElementById('day-body');
+      body.innerHTML = '';
+
+      if (!meta.gym) renderRestCard(body);
+
+      const exWrap = document.createElement('div');
+      exWrap.className = 'ex-list';
+      list.forEach((ex, idx) => exWrap.appendChild(buildExCard(ex, idx)));
+      body.appendChild(exWrap);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn-ghost';
+      addBtn.textContent = '+ Añadir ejercicio al día';
+      addBtn.onclick = () => openExModal(null);
+      body.appendChild(addBtn);
+    }
+
+    function renderRestCard(container) {
+      const dy = getDaily();
+      const card = document.createElement('div');
+      card.className = 'panel';
+      card.innerHTML = `
+        <div class="panel-hd"><span>Actividad de Recuperación / Cardio</span></div>
+        <div class="chips">
+          ${REST_OPTIONS.map(o => `<button class="chip ${dy.restAct === o ? 'active' : ''}" type="button" data-opt="${o}">${o}</button>`).join('')}
+        </div>
+        <div class="grid-2" style="grid-template-columns:1fr 2fr;">
+          <div>
+            <label class="fld-lbl">Minutos</label>
+            <input id="r-min" class="num-input" style="height:40px;" type="number" inputmode="numeric" placeholder="0" value="${dy.restMin || ''}" />
+          </div>
+          <div>
+            <label class="fld-lbl">Detalles</label>
+            <input id="r-note" class="txt-input" style="margin-bottom:0;" type="text" placeholder="Ej: caminata 45 min..." value="${dy.restNote || ''}" />
+          </div>
+        </div>
+        <button id="r-save" class="btn-primary" type="button" style="margin-top:8px;">Guardar Actividad</button>
+      `;
+      card.querySelectorAll('.chip').forEach(c => {
+        c.onclick = () => {
+          dy.restAct = c.dataset.opt;
+          card.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === c));
+        };
+      });
+      card.querySelector('#r-save').onclick = () => {
+        dy.restMin = card.querySelector('#r-min').value;
+        dy.restNote = card.querySelector('#r-note').value.trim();
+        saveState(); renderTopbar(); toast('Actividad guardada');
+      };
+      container.appendChild(card);
+    }
+
+    function buildExCard(ex, idx) {
+      const log = getLog(state.week, state.day, ex.id);
+      const isCardio = ex.type === 'cardio';
+      const prev = isCardio ? null : prevMark(ex.name, state.week, state.day);
+      const pr = isCardio ? null : bestPR(ex.name);
+      const tSets = Math.max(1, parseInt(ex.targetSets, 10) || 1);
+      const wuTarget = parseWuCount(ex);
+      const wuCount = isCardio ? 0 : Math.max(0, typeof log.wuCount === 'number' ? log.wuCount : Math.max(wuTarget, log.warmups.length));
+      const effCount = Math.max(1, typeof log.effCount === 'number' ? log.effCount : Math.max(tSets, log.sets.length));
+      const vWu = validEntries(log.warmups, false);
+      const vEff = validEntries(log.sets, isCardio);
+      const pct = Math.min(100, Math.round((vEff.length / tSets) * 100));
+      const v = loadVerdict(ex, log.sets);
+      const wuNeed = ex.wuNeed || 'Opcional';
+      const wuClass = wuNeed === 'Necesario' ? 'tag-wu-req' : wuNeed === 'No necesario' ? 'tag-wu-no' : '';
+      const lastKg = vEff.length ? vEff[vEff.length - 1].w : (prev ? prev.w : '');
+
+      const card = document.createElement('article');
+      card.className = `ex-card ${vEff.length ? 'logged' : ''} ${v && v.badge ? 'goal-hit' : ''}`;
+
+      const gQuery = encodeURIComponent(`tecnica correcta ${ex.name} evitar lesiones`);
+      const cuesHtml = (ex.cues || ['Prioriza control excéntrico y postura neutra.']).map(c => `<li>${c}</li>`).join('');
+      const rirHtml = explainRir(ex.rirRec, ex.type);
+
+      card.innerHTML = `
+        <div class="ex-head">
+          <div class="ex-name">${ex.name}</div>
+          <div class="ex-actions">
+            <button class="ex-act-btn" type="button" data-ed="${idx}" title="Editar">✎</button>
+            <button class="ex-act-btn" type="button" data-dl="${idx}" title="Eliminar">✕</button>
+          </div>
+        </div>
+
+        <div class="tags">
+          <span class="tag">${ex.range}</span>
+          <span class="tag tag-rir">${ex.rirRec || 'RIR 0'}</span>
+          <span class="tag ${wuClass}">Calent.: ${wuNeed} (${ex.wuSets || '0 series'})</span>
+          ${v && v.badge ? `<span class="tag tag-up">Subir peso ↑</span>` : ''}
+        </div>
+
+        ${!isCardio ? `
+          <div class="ref-grid">
+            <div class="ref-box"><div class="ref-lbl">Última sesión</div><div class="ref-val">${prev ? `${prev.w} kg × ${prev.r} (S${prev.week})` : 'Sin registro'}</div></div>
+            <div class="ref-box"><div class="ref-lbl">PR / 1RM Est.</div><div class="ref-val">${pr ? `${pr.w}×${pr.r} · ${pr.e1rm} kg` : '—'}</div></div>
+          </div>
+        ` : ''}
+
+        <button class="guide-btn" type="button">
+          <span>Guía: Calentamiento · Qué es el RIR · Evitar lesiones</span>
+          <span class="g-ic">▾</span>
+        </button>
+        <div class="guide-box hidden">
+          <div class="guide-meta">
+            <strong>Calentamiento (${wuNeed}):</strong> ${ex.wuSets || '0 series'} — ${ex.wuProto || 'Aproximación progresiva'}
+          </div>
+          <div class="guide-rir">${rirHtml}</div>
+          <ul class="guide-cues">${cuesHtml}</ul>
+          <a class="google-link" href="https://www.google.com/search?q=${gQuery}" target="_blank" rel="noopener noreferrer">
+            🔍 Buscar técnica correcta en Google
+          </a>
+        </div>
+
+        <div class="sets-header">
+          <span>Calentamiento: <strong>${vWu.length}/${wuCount}</strong> · Efectivas: <strong>${vEff.length}/${tSets}</strong></span>
+          <strong style="color:${vEff.length >= tSets ? 'var(--green)' : 'var(--ink-muted)'};">${pct}%</strong>
+        </div>
+        <div class="prog-track"><div class="prog-fill ${vEff.length >= tSets ? 'full' : ''}" style="width:${pct}%"></div></div>
+
+        ${v ? `<div class="verdict ${v.cls}">${v.text}</div>` : ''}
+
+        <div class="logger-box">
+          ${!isCardio ? `<div class="slot-group wu-group"></div>` : ''}
+          <div class="slot-group eff-group"></div>
+          <input class="txt-input inp-ex-note" style="margin-bottom:0;height:36px;font-size:13px;" type="text" placeholder="Nota de la sesión (asiento, rodilla, agarre...)" value="${log.note || ''}" />
+        </div>
+      `;
+
+      // Acordeón
+      const gBtn = card.querySelector('.guide-btn');
+      const gBox = card.querySelector('.guide-box');
+      gBtn.onclick = () => {
+        gBox.classList.toggle('hidden');
+        gBtn.querySelector('.g-ic').textContent = gBox.classList.contains('hidden') ? '▾' : '▴';
+      };
+
+      const noteInp = card.querySelector('.inp-ex-note');
+      noteInp.oninput = () => {
+        log.note = noteInp.value;
+        saveState();
+      };
+
+      // ---- 1) Filas de Calentamiento (según cantidad objetivo o ajustada) ----
+      if (!isCardio) {
+        const wuWrap = card.querySelector('.wu-group');
+
+        const wuHd = document.createElement('div');
+        wuHd.className = 'slot-hd';
+        wuHd.innerHTML = `
+          <span>Series de Calentamiento (${vWu.length}/${wuCount})</span>
+          <div class="slot-hd-btns">
+            <button class="slot-hd-rem" type="button" ${wuCount <= 0 ? 'disabled' : ''} title="Quitar serie de calentamiento">− Quitar</button>
+            <button class="slot-hd-add" type="button">+ Calent.</button>
+          </div>
+        `;
+        wuHd.querySelector('.slot-hd-rem').onclick = () => {
+          if (wuCount <= 0) return;
+          log.wuCount = wuCount - 1;
+          if (log.warmups.length > log.wuCount) log.warmups.length = log.wuCount;
+          saveState(); renderAll();
+        };
+        wuHd.querySelector('.slot-hd-add').onclick = () => {
+          log.wuCount = wuCount + 1;
+          saveState(); renderAll();
+        };
+        wuWrap.appendChild(wuHd);
+
+        if (wuCount > 0) {
+          const cols = document.createElement('div');
+          cols.className = 'slot-cols';
+          cols.innerHTML = `<span>Serie</span><span>Peso (kg)</span><span>Reps</span><span>OK</span>`;
+          wuWrap.appendChild(cols);
+
+          for (let i = 0; i < wuCount; i++) {
+            const item = log.warmups[i] || null;
+            const isSaved = Boolean(item && item.w > 0 && item.r > 0);
+            const row = document.createElement('div');
+            row.className = `slot-row ${isSaved ? 'saved wu' : ''}`;
+            row.innerHTML = `
+              <span class="slot-badge wu">C${i + 1}</span>
+              <input class="slot-inp inp-w" type="number" inputmode="decimal" step="0.5" placeholder="kg" value="${isSaved ? item.w : ''}" />
+              <input class="slot-inp inp-r" type="number" inputmode="numeric" placeholder="rep" value="${isSaved ? item.r : ''}" />
+              <button class="slot-ok ${isSaved ? 'saved wu' : ''}" type="button" title="Guardar calentamiento">✓</button>
+            `;
+            row.querySelector('.slot-ok').onclick = () => {
+              const wVal = parseFloat(row.querySelector('.inp-w').value);
+              const rVal = parseInt(row.querySelector('.inp-r').value, 10);
+              if (!wVal || wVal <= 0) return toast('Ingresa un peso válido');
+              if (!rVal || rVal <= 0) return toast('Ingresa repeticiones');
+              log.warmups[i] = { w: wVal, r: rVal, ts: Date.now() };
+              saveState(); renderAll(); toast(`Calentamiento C${i + 1} guardado`);
+            };
+            wuWrap.appendChild(row);
+
+            if (isSaved) {
+              const mRow = document.createElement('div');
+              mRow.className = 'slot-meta-row';
+              mRow.innerHTML = `<span>C${i + 1} completada</span><button class="slot-clear" type="button">Borrar</button>`;
+              mRow.querySelector('.slot-clear').onclick = () => {
+                log.warmups[i] = null;
+                while (log.warmups.length && !log.warmups[log.warmups.length - 1]) log.warmups.pop();
+                saveState(); renderAll();
+              };
+              wuWrap.appendChild(mRow);
+            }
+          }
+        }
+      }
+
+      // ---- 2) Filas de Series Efectivas (según meta de series o ajustada) ----
+      const effWrap = card.querySelector('.eff-group');
+      const defaultRir = String(ex.rirRec || '').toLowerCase().includes('rir 1') ? 'RIR 1' : 'Fallo';
+
+      const effHd = document.createElement('div');
+      effHd.className = 'slot-hd';
+      effHd.innerHTML = `
+        <span>${isCardio ? 'Registro de Cardio' : `Series Efectivas (${vEff.length}/${effCount})`}</span>
+        <div class="slot-hd-btns">
+          <button class="slot-hd-rem" type="button" ${effCount <= 1 ? 'disabled' : ''} title="Quitar serie">− Quitar</button>
+          <button class="slot-hd-add" type="button">+ Serie</button>
+        </div>
+      `;
+      effHd.querySelector('.slot-hd-rem').onclick = () => {
+        if (effCount <= 1) return;
+        log.effCount = effCount - 1;
+        if (log.sets.length > log.effCount) log.sets.length = log.effCount;
+        saveState(); renderAll();
+      };
+      effHd.querySelector('.slot-hd-add').onclick = () => {
+        log.effCount = effCount + 1;
+        saveState(); renderAll();
+      };
+      effWrap.appendChild(effHd);
+
+      const eCols = document.createElement('div');
+      eCols.className = `slot-cols ${isCardio ? 'cardio' : 'eff'}`;
+      eCols.innerHTML = isCardio
+        ? `<span>Serie</span><span>Min / Rondas</span><span>OK</span>`
+        : `<span>Serie</span><span>Peso (kg)</span><span>Reps</span><span>RIR</span><span>OK</span>`;
+      effWrap.appendChild(eCols);
+
+      for (let i = 0; i < effCount; i++) {
+        const item = log.sets[i] || null;
+        const isSaved = Boolean(item && item.r > 0 && (isCardio || item.w > 0));
+        const curRir = isSaved ? (item.rir || defaultRir) : defaultRir;
+        const row = document.createElement('div');
+        row.className = `slot-row ${isCardio ? 'cardio' : 'eff'} ${isSaved ? 'saved' : ''}`;
+
+        if (isCardio) {
+          row.innerHTML = `
+            <span class="slot-badge eff">S${i + 1}</span>
+            <input class="slot-inp inp-r" type="number" inputmode="numeric" placeholder="Ej: 20" value="${isSaved ? item.r : ''}" />
+            <button class="slot-ok ${isSaved ? 'saved' : ''}" type="button" title="Guardar">✓</button>
+          `;
+        } else {
+          row.innerHTML = `
+            <span class="slot-badge eff">E${i + 1}</span>
+            <input class="slot-inp inp-w" type="number" inputmode="decimal" step="0.5" placeholder="${lastKg || 'kg'}" value="${isSaved ? item.w : lastKg}" />
+            <input class="slot-inp inp-r" type="number" inputmode="numeric" placeholder="rep" value="${isSaved ? item.r : ''}" />
+            <select class="slot-sel inp-rir">
+              <option value="Fallo" ${curRir === 'Fallo' ? 'selected' : ''}>Fallo</option>
+              <option value="RIR 1" ${curRir === 'RIR 1' ? 'selected' : ''}>RIR 1</option>
+              <option value="RIR 2" ${curRir === 'RIR 2' ? 'selected' : ''}>RIR 2</option>
+              <option value="Fallo+P" ${curRir === 'Fallo+P' ? 'selected' : ''}>Fallo+P</option>
+            </select>
+            <button class="slot-ok ${isSaved ? 'saved' : ''}" type="button" title="Guardar serie efectiva">✓</button>
+          `;
+        }
+
+        row.querySelector('.slot-ok').onclick = () => {
+          const rVal = parseInt(row.querySelector('.inp-r').value, 10);
+          let wVal = 0;
+          if (!isCardio) {
+            wVal = parseFloat(row.querySelector('.inp-w').value);
+            if (!wVal || wVal <= 0) return toast('Ingresa un peso válido');
+          }
+          if (!rVal || rVal <= 0) return toast('Ingresa repeticiones o tiempo');
+          const rirVal = isCardio ? 'Cardio' : row.querySelector('.inp-rir').value;
+          const wasSaved = isSaved;
+          log.sets[i] = { w: wVal, r: rVal, rir: rirVal, e1rm: isCardio ? 0 : calc1RM(wVal, rVal), ts: Date.now() };
+          saveState();
+          if (state.settings.autoTimer && !isCardio && !wasSaved) toggleRest(true);
+          renderAll();
+          toast(state.settings.autoTimer && !isCardio && !wasSaved ? `Serie E${i + 1} guardada · 3:00 activo` : `Serie ${isCardio ? 'S' : 'E'}${i + 1} guardada`);
+        };
+        effWrap.appendChild(row);
+
+        if (isSaved) {
+          const mRow = document.createElement('div');
+          mRow.className = 'slot-meta-row';
+          mRow.innerHTML = `<span>${isCardio ? `S${i + 1} completada` : `E${i + 1} · 1RM est.: ${item.e1rm} kg`}</span><button class="slot-clear" type="button">Borrar</button>`;
+          mRow.querySelector('.slot-clear').onclick = () => {
+            log.sets[i] = null;
+            while (log.sets.length && !log.sets[log.sets.length - 1]) log.sets.pop();
+            saveState(); renderAll();
+          };
+          effWrap.appendChild(mRow);
+        }
+      }
+
+      card.querySelector(`[data-ed="${idx}"]`).onclick = () => openExModal(idx);
+      card.querySelector(`[data-dl="${idx}"]`).onclick = () => {
+        askConfirm('Eliminar ejercicio', `¿Quitar "${ex.name}" de ${state.day}?`, () => {
+          state.routine[state.day].splice(idx, 1);
+          saveState(); renderAll();
+        });
+      };
+
+      return card;
+    }
+
+    // =========================================================================
+    // 5. EVALUACIÓN SEMANAL (0–100 PTS) Y GRÁFICO
+    // =========================================================================
+    let chartObj = null;
+
+    function allStrengthNames() {
+      const s = new Set();
+      Object.values(state.routine).forEach(arr => (arr || []).forEach(e => { if (e.type === 'strength') s.add(e.name); }));
+      return [...s];
+    }
+
+    function renderResumen() {
+      const w = state.week;
+      document.getElementById('eval-hd').textContent = `Evaluación Semana ${w}`;
+
+      const gymIds = ['LUN', 'MAR', 'JUE', 'VIE'];
+      const doneGym = gymIds.filter(d => dayDone(w, d)).length;
+
+      let checked = 0, improved = 0, effSetsWeek = 0;
+      DAYS.forEach(dObj => {
+        const d = dObj.id;
+        (state.routine[d] || []).forEach(ex => {
+          const sets = validEntries(getLog(w, d, ex.id).sets, ex.type === 'cardio');
+          effSetsWeek += sets.length;
+          if (w > 1 && ex.type === 'strength' && sets.length) {
+            const p = prevMark(ex.name, w, d);
+            if (p) {
+              checked++;
+              const top = [...sets].sort((a, b) => b.e1rm - a.e1rm)[0];
+              if (top.e1rm >= p.e1rm) improved++;
+            }
+          }
+        });
+      });
+
+      let kcalOk = 0, waterLiters = 0, waterGoalDays = 0, sleepSum = 0, sleepCnt = 0, lowSleep = 0;
+      DAYS.forEach(dObj => {
+        const dy = getDaily(w, dObj.id);
+        if (dy.kcal === 'Cumplido') kcalOk++;
+        const lit = (dy.waterMl || 0) / 1000;
+        waterLiters += lit;
+        const wGoal = dObj.gym ? state.settings.waterGym : state.settings.waterRest;
+        if (lit >= wGoal * 0.9) waterGoalDays++;
+        if (dy.sleep) {
+          sleepCnt++;
+          if (dy.sleep === '<5h') { sleepSum += 4.5; lowSleep++; }
+          else if (dy.sleep === '5-6h') sleepSum += 5.5;
+          else sleepSum += 7.0;
+        }
+      });
+
+      const avgWater = waterLiters / 7;
+      const avgSleep = sleepCnt ? (sleepSum / sleepCnt) : 0;
+      const progPct = checked > 0 ? Math.round((improved / checked) * 100) : null;
+
+      // Puntuación sobre 100: Entrenamiento (40) + Calorías (20) + Agua (20) + Sueño (20)
+      const trainPts = Math.round((doneGym / 4) * 30 + ((progPct === null ? 100 : progPct) / 100) * 10);
+      const kcalPts = Math.round((kcalOk / 7) * 20);
+      const waterPts = Math.round((waterGoalDays / 7) * 20);
+      const sleepPts = sleepCnt ? Math.min(20, Math.round(((avgSleep - 4) / 3) * 20)) : 0;
+      const total = Math.max(0, Math.min(100, trainPts + kcalPts + waterPts + sleepPts));
+
+      document.getElementById('eval-sets-tag').textContent = `${effSetsWeek} series efec.`;
+      document.getElementById('score-num').textContent = total;
+      const ringColor = lowSleep >= 3 ? 'var(--red)' : total >= 80 ? 'var(--green)' : total >= 55 ? 'var(--blue)' : 'var(--amber)';
+      document.getElementById('score-ring').style.background = `conic-gradient(${ringColor} ${total * 3.6}deg, var(--border) 0deg)`;
+
+      const pill = document.getElementById('verdict-pill');
+      const desc = document.getElementById('score-desc');
+      const tips = [];
+
+      if (lowSleep >= 3) {
+        pill.textContent = 'Alerta Fatiga'; pill.className = 'verdict-pill v-bad';
+        tips.push(`Dormiste <5h en ${lowSleep} días. Prioriza descanso antes de forzar subidas de peso.`);
+      } else if (total >= 80) {
+        pill.textContent = 'Semana Élite'; pill.className = 'verdict-pill v-elite';
+        tips.push('Excelente equilibrio entre cargas, nutrición, agua y descanso.');
+      } else if (total >= 55) {
+        pill.textContent = 'Semana Sólida'; pill.className = 'verdict-pill v-good';
+        tips.push('Buen avance semanal. Ajusta los pilares más bajos para subir a nivel élite.');
+      } else {
+        pill.textContent = 'Mejorable'; pill.className = 'verdict-pill v-mid';
+        tips.push('Faltan registros o constancia en los 4 pilares esta semana.');
+      }
+      if (kcalOk < 4) tips.push('Registra y cuida tu tope diario de calorías.');
+      if (avgWater < 2.2) tips.push('Sube tu hidratación hacia 2.5–3.0 L/día.');
+      desc.textContent = tips.join(' ');
+
+      document.getElementById('p-train-txt').textContent = `${doneGym}/4 días · ${progPct !== null ? progPct + '% prog.' : 'base'}`;
+      document.getElementById('p-train-bar').style.width = `${Math.round((trainPts / 40) * 100)}%`;
+
+      document.getElementById('p-kcal-txt').textContent = `${kcalOk}/7 días OK`;
+      document.getElementById('p-kcal-bar').style.width = `${Math.round((kcalPts / 20) * 100)}%`;
+
+      document.getElementById('p-water-txt').textContent = `${avgWater.toFixed(1)} L/día (${waterGoalDays}/7)`;
+      document.getElementById('p-water-bar').style.width = `${Math.round((waterPts / 20) * 100)}%`;
+
+      document.getElementById('p-sleep-txt').textContent = sleepCnt ? `${avgSleep.toFixed(1)} h prom.` : 'Sin datos';
+      document.getElementById('p-sleep-bar').style.width = `${Math.round((sleepPts / 20) * 100)}%`;
+
+      // PRs + Selector gráfico
+      const names = allStrengthNames();
+      const sel = document.getElementById('chart-sel');
+      const curSel = sel.value;
+      sel.innerHTML = '';
+      const tbody = document.getElementById('pr-body');
+      tbody.innerHTML = '';
+
+      names.forEach(n => {
+        const op = document.createElement('option');
+        op.value = n; op.textContent = n;
+        if (n === curSel) op.selected = true;
+        sel.appendChild(op);
+
+        const pr = bestPR(n);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><strong>${n}</strong></td><td class="r">${pr ? `${pr.w}×${pr.r}` : '—'}</td><td class="r">${pr ? `${pr.e1rm} kg` : '—'}</td>`;
+        tr.onclick = () => { sel.value = n; drawChart(); };
+        tbody.appendChild(tr);
+      });
+      drawChart();
+    }
+
+    function drawChart() {
+      const name = document.getElementById('chart-sel').value;
+      const empty = document.getElementById('chart-empty');
+      const map = new Map();
+      Object.entries(state.routine).forEach(([d, arr]) => {
+        (arr || []).filter(e => e.name === name && e.type === 'strength').forEach(ex => {
+          Object.entries(state.logs).forEach(([k, val]) => {
+            const vs = val ? validEntries(val.sets, false) : [];
+            if (k.endsWith(`-${ex.id}`) && vs.length) {
+              const wk = parseInt(k.split('-')[0].replace('W', ''), 10);
+              const top = [...vs].sort((a, b) => b.e1rm - a.e1rm)[0];
+              if (!map.has(wk) || top.e1rm > map.get(wk).e1rm) map.set(wk, top);
+            }
+          });
+        });
+      });
+
+      const wks = [...map.keys()].sort((a, b) => a - b);
+      if (!wks.length) {
+        empty.classList.remove('hidden');
+        if (chartObj) { chartObj.destroy(); chartObj = null; }
+        return;
+      }
+      empty.classList.add('hidden');
+      const dark = state.theme !== 'light';
+      const gridC = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+      const txtC = dark ? '#A1A1AA' : '#52525B';
+
+      const ctx = document.getElementById('prog-chart').getContext('2d');
+      if (chartObj) chartObj.destroy();
+      chartObj = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: wks.map(x => `S${x}`),
+          datasets: [
+            { label: 'Peso (kg)', data: wks.map(x => map.get(x).w), borderColor: dark ? '#FAFAFA' : '#09090B', backgroundColor: dark ? '#FAFAFA' : '#09090B', borderWidth: 2.5, tension: 0.25 },
+            { label: '1RM Est.', data: wks.map(x => map.get(x).e1rm), borderColor: '#22C55E', backgroundColor: '#22C55E', borderWidth: 2, borderDash: [5, 4], tension: 0.25 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: txtC, boxWidth: 10, font: { size: 11, weight: 'bold' } } } },
+          scales: {
+            x: { ticks: { color: txtC }, grid: { display: false } },
+            y: { ticks: { color: txtC }, grid: { color: gridC } }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. MODALES Y AJUSTES
+    // =========================================================================
+    let editIdx = null;
+    function openExModal(idx) {
+      editIdx = idx;
+      const isNew = idx === null;
+      document.getElementById('me-title').textContent = isNew ? 'Añadir Ejercicio' : 'Editar Ejercicio';
+      const ex = isNew ? { name: '', range: '8–12 rep', maxReps: 12, targetSets: 1, rirRec: 'RIR 0 (Fallo)', type: 'strength', wuNeed: 'Opcional', wuSets: '1 serie', wuProto: '1×12 al 40%', cues: [] } : state.routine[state.day][idx];
+      document.getElementById('me-name').value = ex.name || '';
+      document.getElementById('me-range').value = ex.range || '';
+      document.getElementById('me-max').value = ex.maxReps || '';
+      document.getElementById('me-type').value = ex.type || 'strength';
+      document.getElementById('me-sets').value = ex.targetSets || 1;
+      document.getElementById('me-wuneed').value = ex.wuNeed || 'Opcional';
+      document.getElementById('me-wusets').value = ex.wuSets || '';
+      document.getElementById('me-wuproto').value = ex.wuProto || '';
+      document.getElementById('me-rir').value = ex.rirRec || '';
+      document.getElementById('me-cues').value = Array.isArray(ex.cues) ? ex.cues.join('\n') : '';
+      document.getElementById('modal-ex').classList.remove('hidden');
+    }
+
+    function renderAjustes() {
+      document.getElementById('cfg-kg').value = state.settings.kcalGym;
+      document.getElementById('cfg-kr').value = state.settings.kcalRest;
+      document.getElementById('cfg-wg').value = state.settings.waterGym;
+      document.getElementById('cfg-wr').value = state.settings.waterRest;
+      document.getElementById('cfg-auto').checked = state.settings.autoTimer;
+
+      const wrap = document.getElementById('cfg-days');
+      wrap.innerHTML = '';
+      DAYS.forEach(d => {
+        const r = document.createElement('div');
+        r.className = 'day-edit-item';
+        r.innerHTML = `<span class="day-tag">${d.short}</span><input class="txt-input" style="margin-bottom:0;" type="text" data-dn="${d.id}" value="${dayTitle(d.id)}" />`;
+        wrap.appendChild(r);
+      });
+    }
+
+    function renderAll() {
+      renderTopbar();
+      renderCockpit();
+      renderEntrenar();
+      if (!document.getElementById('view-resumen').classList.contains('hidden')) renderResumen();
+    }
+
+    function switchTab(tab) {
+      ['entrenar', 'resumen', 'ajustes'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('day-ribbon').style.display = tab === 'entrenar' ? 'grid' : 'none';
+      if (tab === 'resumen') renderResumen();
+      if (tab === 'ajustes') renderAjustes();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // =========================================================================
+    // 7. EVENTOS INICIALES
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      drawRestTimer();
+      drawWsTimer();
+      renderAll();
+
+      document.getElementById('wk-prev').onclick = () => { if (state.week > 1) { state.week--; saveState(); renderAll(); } };
+      document.getElementById('wk-next').onclick = () => { state.week++; saveState(); renderAll(); };
+      document.getElementById('timer-btn').onclick = () => toggleRest(false);
+      document.getElementById('timer-rst').onclick = () => { resetRest(); toast('Descanso en 03:00'); };
+      document.getElementById('theme-btn').onclick = () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        saveState();
+        if (!document.getElementById('view-resumen').classList.contains('hidden')) drawChart();
+      };
+
+      document.getElementById('kcal-btn').onclick = () => {
+        const dy = getDaily();
+        const seq = ['Pendiente', 'Cumplido', 'Excedido'];
+        dy.kcal = seq[(seq.indexOf(dy.kcal || 'Pendiente') + 1) % 3];
+        saveState(); renderCockpit();
+      };
+
+      document.querySelectorAll('[data-water]').forEach(b => {
+        b.onclick = () => {
+          const dy = getDaily();
+          dy.waterMl = Math.max(0, (dy.waterMl || 0) + parseInt(b.dataset.water, 10));
+          saveState(); renderCockpit();
+        };
+      });
+
+      document.querySelectorAll('.sleep-pill').forEach(b => {
+        b.onclick = () => {
+          const dy = getDaily();
+          dy.sleep = dy.sleep === b.dataset.sleep ? '' : b.dataset.sleep;
+          saveState(); renderCockpit();
+        };
+      });
+
+      document.getElementById('ws-timer').onclick = toggleWs;
+      document.getElementById('ws-rst').onclick = () => { clearInterval(wInt); wRun = false; wSec = 35; drawWsTimer(); };
+      document.getElementById('ws-s1').onclick = () => { const dy = getDaily(); dy.wallSit[0] = !dy.wallSit[0]; saveState(); renderEntrenar(); };
+      document.getElementById('ws-s2').onclick = () => { const dy = getDaily(); dy.wallSit[1] = !dy.wallSit[1]; saveState(); renderEntrenar(); };
+
+      document.getElementById('edit-day-btn').onclick = () => {
+        const m = document.getElementById('modal-day');
+        const inp = document.getElementById('md-inp');
+        inp.value = dayTitle();
+        m.classList.remove('hidden');
+        document.getElementById('md-cancel').onclick = () => m.classList.add('hidden');
+        document.getElementById('md-save').onclick = () => {
+          const v = inp.value.trim();
+          if (!v) return toast('Escribe un nombre válido');
+          state.dayNames[state.day] = v;
+          saveState(); m.classList.add('hidden'); renderAll(); toast('Día renombrado');
+        };
+      };
+
+      document.getElementById('me-cancel').onclick = () => document.getElementById('modal-ex').classList.add('hidden');
+      document.getElementById('me-save').onclick = () => {
+        const name = document.getElementById('me-name').value.trim();
+        if (!name) return toast('El nombre es obligatorio');
+        const obj = {
+          id: editIdx === null ? `ex_${Date.now()}` : state.routine[state.day][editIdx].id,
+          name,
+          range: document.getElementById('me-range').value.trim() || '8–12 rep',
+          maxReps: parseInt(document.getElementById('me-max').value, 10) || null,
+          type: document.getElementById('me-type').value,
+          targetSets: Math.max(1, parseInt(document.getElementById('me-sets').value, 10) || 1),
+          wuNeed: document.getElementById('me-wuneed').value,
+          wuSets: document.getElementById('me-wusets').value.trim() || '1 serie',
+          wuProto: document.getElementById('me-wuproto').value.trim(),
+          rirRec: document.getElementById('me-rir').value.trim() || 'RIR 0 (Fallo)',
+          cues: document.getElementById('me-cues').value.split('\n').map(x => x.trim()).filter(Boolean)
+        };
+        if (editIdx === null) state.routine[state.day].push(obj);
+        else state.routine[state.day][editIdx] = obj;
+        document.getElementById('modal-ex').classList.add('hidden');
+        saveState(); renderAll(); toast('Rutina guardada');
+      };
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+      document.getElementById('chart-sel').onchange = drawChart;
+
+      document.getElementById('save-cfg-btn').onclick = () => {
+        state.settings.kcalGym = parseInt(document.getElementById('cfg-kg').value, 10) || 2600;
+        state.settings.kcalRest = parseInt(document.getElementById('cfg-kr').value, 10) || 2300;
+        state.settings.waterGym = parseFloat(document.getElementById('cfg-wg').value) || 3.0;
+        state.settings.waterRest = parseFloat(document.getElementById('cfg-wr').value) || 2.5;
+        state.settings.autoTimer = document.getElementById('cfg-auto').checked;
+        saveState(); renderCockpit(); toast('Metas guardadas');
+      };
+
+      document.getElementById('save-days-btn').onclick = () => {
+        document.querySelectorAll('[data-dn]').forEach(inp => {
+          const v = inp.value.trim();
+          if (v) state.dayNames[inp.dataset.dn] = v;
+        });
+        saveState(); renderAll(); toast('Nombres guardados');
+      };
+
+      document.getElementById('reset-btn').onclick = () => {
+        askConfirm('Reiniciar registros', 'Se borrarán todas las semanas y metas guardadas en este navegador.', () => {
+          localStorage.removeItem(STORE_KEY);
+          location.reload();
+        });
+      };
+    });
+  </script>
+</body>
+</html>
